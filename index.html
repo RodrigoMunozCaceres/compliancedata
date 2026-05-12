@@ -1,0 +1,774 @@
+<!DOCTYPE HTML>
+<html lang="es">
+	<head>
+		<title>Compliance & Data</title>
+		<meta charset="utf-8" />
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline';">
+	<meta http-equiv="X-Content-Type-Options" content="nosniff">
+	<meta http-equiv="X-Frame-Options" content="DENY">
+	<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+	<meta name="permissions-policy" content="camera=(), microphone=(), geolocation=()">
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+		<style>
+			/* =====================
+			   ELIMINAR PUNTOS MENÚ
+			===================== */
+			#nav ul { list-style: none !important; padding: 0 !important; margin: 0 !important; }
+			#nav ul li { list-style: none !important; padding: 0 !important; margin: 0 !important; }
+			#nav ul li::before,
+			#nav ul li::after,
+			#nav ul li a::before,
+			#nav ul li a::after {
+				display: none !important;
+				content: none !important;
+				background: none !important;
+				border: none !important;
+				width: 0 !important;
+				height: 0 !important;
+			}
+
+			/* =====================
+			   LOGO SUPERIOR IZQUIERDO
+			===================== */
+			#header .top {
+				padding-top: 0 !important;
+			}
+			.logo-wrapper {
+				padding: 24px 20px 8px 20px;
+				text-align: center;
+			}
+			.logo-wrapper img {
+				width: 100px;
+				height: 100px;
+				border-radius: 50%;
+				object-fit: cover;
+				display: block;
+				margin: 0 auto;
+			}
+
+			/* =====================
+			   TÍTULOS Y SUBTÍTULO
+			===================== */
+			#logo {
+				padding: 8px 20px 16px 20px !important;
+				text-align: center !important;
+			}
+			#logo h1 {
+				font-size: 1.1em !important;
+				text-align: center !important;
+			}
+			#logo p {
+				font-size: 0.78em !important;
+				text-align: center !important;
+				line-height: 1.4 !important;
+			}
+
+			/* =====================
+			   MENÚ: centrado con imagen
+			===================== */
+			#nav ul li a {
+				display: block !important;
+				text-align: center !important;
+				padding: 0.7em 1.2em !important;
+				font-size: 0.88em !important;
+			}
+			/* Ítem activo: fondo crema claro */
+			#nav ul li a.active,
+			#nav ul li a:hover {
+				background: rgba(240, 232, 215, 0.18) !important;
+				border-radius: 6px;
+			}
+
+			/* =====================
+			   ICONOS RRSS HORIZONTAL
+			===================== */
+			.bottom .icons {
+				display: flex !important;
+				flex-direction: row !important;
+				justify-content: center !important;
+				flex-wrap: wrap !important;
+				list-style: none !important;
+				padding: 0 !important;
+				margin: 0 !important;
+				gap: 8px !important;
+			}
+			.bottom .icons li {
+				padding: 0 !important;
+				margin: 0 !important;
+				list-style: none !important;
+			}
+
+			/* =====================
+			   CONTENIDO SECCIONES
+			===================== */
+			.content-full {
+				text-align: left;
+				padding: 2.5em 0;
+				line-height: 1.75;
+				max-width: 860px;
+			}
+			.content-full h2 {
+				font-size: 1.8em;
+				color: #1E2A3A;
+				border-bottom: 2px solid #e0dbd2;
+				padding-bottom: 12px;
+				margin-bottom: 24px;
+				letter-spacing: 0.04em;
+			}
+			.content-full h3 {
+				font-size: 1.2em;
+				margin-top: 2em;
+				margin-bottom: 0.6em;
+				color: #1E2A3A;
+				font-weight: 700;
+				text-transform: uppercase;
+				letter-spacing: 0.05em;
+			}
+			.content-full h4 {
+				font-size: 1em;
+				margin-top: 1.5em;
+				margin-bottom: 0.4em;
+				color: #2c3e50;
+				font-weight: 600;
+			}
+			.content-full p {
+				margin-bottom: 1.2em;
+				text-align: left;
+			}
+			.content-full ul {
+				list-style: disc !important;
+				margin-left: 1.8em !important;
+				margin-bottom: 1.2em !important;
+				padding: 0 !important;
+			}
+			.content-full ul li {
+				margin-bottom: 0.4em;
+				list-style: disc !important;
+			}
+			.content-full ul li::before {
+				display: none !important;
+			}
+			.content-full .separador {
+				border: none;
+				border-top: 1px solid #ddd;
+				margin: 2.5em 0;
+			}
+
+			/* =====================
+			   SECCIÓN INICIO (hero)
+			===================== */
+			#top .container header h2 {
+				font-size: 2em !important;
+				line-height: 1.3 !important;
+			}
+			#top .container header p {
+				font-size: 1.05em !important;
+				line-height: 1.7 !important;
+				max-width: 700px;
+				margin: 0 auto 1em auto;
+			}
+
+			/* =====================
+			   CONTACTO
+			===================== */
+			.email-link {
+				display: inline-block;
+				margin-top: 12px;
+				font-size: 1.3em;
+				font-weight: 700;
+				color: #1E2A3A;
+				text-decoration: none;
+				border-bottom: 2px solid #1E2A3A;
+				padding-bottom: 2px;
+				transition: opacity 0.2s;
+			}
+			.email-link:hover { opacity: 0.65; }
+
+			/* =====================
+			   POLÍTICA Y TÉRMINOS: texto pequeño
+			===================== */
+			.legal-text {
+				font-size: 0.93em;
+				line-height: 1.75;
+			}
+			.legal-text strong, .legal-text li strong, .legal-text p strong, .content-full strong, .content-full li strong, .content-full p strong { font-weight: 700 !important; color: inherit !important; }
+			.legal-text h3 {
+				font-size: 1em !important;
+				text-transform: none !important;
+				letter-spacing: 0 !important;
+				color: #1E2A3A !important;
+				margin-top: 1.8em !important;
+			}
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- PANEL LATERAL -->
+		<div id="header">
+			<div class="top">
+
+				<!-- LOGO -->
+				<div class="logo-wrapper">
+					<img src="images/LogoCREMAparacirculo.jpeg" alt="" />
+				</div>
+
+				<!-- NOMBRE Y CARGO -->
+				<div id="logo">
+					<h1 id="title">Rodrigo Muñoz Cáceres</h1>
+					<p>Abogado · Protección de Datos Personales<br>y Compliance Laboral</p>
+				</div>
+
+				<!-- MENÚ -->
+				<nav id="nav">
+					<ul>
+						<li><a href="#top"><span>Inicio</span></a></li>
+						<li><a href="#servicios"><span>Servicios</span></a></li>
+						<li><a href="#about"><span>¿Por qué trabajar conmigo?</span></a></li>
+						<li><a href="#pdp"><span>Protección Datos Personales</span></a></li>
+						<li><a href="#arcop"><span>Derechos ARCOP</span></a></li>
+						<li><a href="#politica"><span>Política de Privacidad</span></a></li>
+						<li><a href="#terminos"><span>Términos y Condiciones</span></a></li>
+						<li><a href="#contact"><span>Contacto</span></a></li>
+					</ul>
+				</nav>
+
+			</div>
+
+			<!-- RRSS -->
+			<div class="bottom">
+				<ul class="icons">
+					<li><a href="https://www.instagram.com/rmcompliancedata/" class="icon brands fa-instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span class="label">Instagram</span></a></li>
+					<li><a href="https://www.linkedin.com/in/rodrigomunozcaceres/" class="icon brands fa-linkedin-in" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span class="label">LinkedIn</span></a></li>
+					<li><a href="mailto:rodrigo@compliancedata.cl" class="icon solid fa-envelope" aria-label="Correo"><span class="label">Correo</span></a></li>
+				</ul>
+			</div>
+		</div>
+
+		<!-- CONTENIDO PRINCIPAL -->
+		<div id="main">
+
+			<!-- 1. INICIO -->
+			<section id="top" class="one dark cover">
+				<div class="container">
+					<header>
+						<h2 class="alt">¿Tu empresa cumple con la normativa laboral y de protección de datos personales?</h2>
+						<p>Evita multas, conflictos y riesgos legales con asesoría clara, directa y enfocada en soluciones prácticas.</p>
+						<p>La mayoría de las pymes en Chile no cumple completamente con estas obligaciones. Evaluar tu situación hoy puede evitar problemas mañana.</p>
+					</header>
+					<img src="images/logo_inicio_transparente.png" alt="Compliance & Data" style="width:320px;max-width:78%;object-fit:contain;margin:1.8em auto 1em auto;display:block;">
+					<a href="mailto:rodrigo@compliancedata.cl" style="display:inline-block;background:#4caf50;color:#fff;font-weight:700;font-size:1.05em;padding:0.7em 2em;border-radius:8px;text-decoration:none;letter-spacing:0.04em;margin-top:0.5em;transition:background 0.2s;" onmouseover="this.style.background='#388e3c'" onmouseout="this.style.background='#4caf50'">✉ Escríbeme</a>
+				</div>
+			</section>
+
+			<!-- 2. SERVICIOS -->
+			<section id="servicios" class="two">
+				<div class="container content-full">
+					<h2>SERVICIOS <img src="images/icono_servicios.png" alt="Servicios" style="width:72px;height:72px;object-fit:contain;vertical-align:middle;margin-left:14px;mix-blend-mode:multiply;"></h2>
+
+					<h3>Protección de Datos Personales</h3>
+
+					<h4>1. Diagnóstico legal básico / Asesoría preventiva y de Cumplimiento</h4>
+					<p>Diagnóstico de cumplimiento: revisar si tu empresa cumple con la modificación a la ley 19.628.</p>
+					<ul>
+						<li>Determinación de la base de licitud del tratamiento.</li>
+						<li>Registro y clasificación de bases de datos (según exigencias de la Agencia).</li>
+						<li>Revisión de contratos con terceros que procesen datos (encargados del tratamiento).</li>
+						<li>Revisión de cómo tu empresa recopila, almacena y usa datos personales.</li>
+						<li>Identificación de riesgos legales y brechas de cumplimiento.</li>
+						<li>Informe con medidas concretas para ajustarse a la nueva ley.</li>
+					</ul>
+
+					<h4>2. Implementación de cumplimiento básico / Políticas y Contratos</h4>
+					<ul>
+						<li>Redacción de políticas de privacidad y protección de datos.</li>
+						<li>Redactar políticas de tratamiento de datos.</li>
+						<li>Diseñar contratos de trabajo adecuados.</li>
+						<li>Elaborar términos y condiciones para sitios web.</li>
+						<li>Elaboración de cláusulas de consentimiento informado.</li>
+						<li>Contratos con proveedores y terceros que traten datos personales.</li>
+						<li>Capacitación a trabajadores en manejo responsable de datos personales y medidas de seguridad.</li>
+					</ul>
+
+					<h4>3. Defensa y Representación</h4>
+					<ul>
+						<li>Representación en procedimientos sancionatorios ante la Agencia de Protección de Datos.</li>
+						<li>Defensa en juicios civiles, administrativos o constitucionales por vulneraciones a la privacidad o filtración de datos.</li>
+						<li>Recursos de protección o apelaciones ante Corte de Apelaciones.</li>
+						<li>Negociación y mediación con clientes o trabajadores en conflictos por uso indebido de datos.</li>
+					</ul>
+
+					<hr class="separador">
+
+					<h3>Derecho Laboral</h3>
+
+					<h4>1. Asesoría preventiva para pymes</h4>
+					<ul>
+						<li>Revisión básica de cumplimiento laboral: contratos, jornadas, descansos y prácticas comunes.</li>
+						<li>Detectar riesgos evidentes.</li>
+						<li>Ajustes simples y aplicables.</li>
+						<li>Enfoque práctico, no teórico.</li>
+					</ul>
+
+					<h4>2. Redacción y revisión de contratos de trabajo</h4>
+					<ul>
+						<li>Elaboración de contratos claros y ajustados a la normativa.</li>
+						<li>Contratos indefinidos y a plazo.</li>
+						<li>Cláusulas básicas.</li>
+						<li>Adaptación a realidad de la empresa.</li>
+					</ul>
+
+					<h4>3. Adecuación de reglamentos internos a nuevas normativas</h4>
+					<ul>
+						<li>Revisión del reglamento interno de orden, higiene y seguridad (RIOHS).</li>
+						<li>Incorporación de obligaciones legales recientes.</li>
+						<li>Ajuste de procedimientos disciplinarios y canales de denuncia.</li>
+					</ul>
+
+					<h4>4. Ley Karin y cumplimiento interno</h4>
+					<ul>
+						<li>Implementación y apoyo en acoso laboral.</li>
+						<li>Revisión y creación de protocolos.</li>
+						<li>Investigaciones internas por denuncias.</li>
+						<li>Modificación del reglamento de higiene y seguridad.</li>
+					</ul>
+
+					<h4>5. Asesoría en tratamiento de datos personales de trabajadores</h4>
+					<ul>
+						<li>Tratamiento de datos personales de trabajadores.</li>
+						<li>Anexo en contrato de trabajo.</li>
+						<li>Cláusulas de confidencialidad.</li>
+						<li>Protocolos en procesos de selección.</li>
+					</ul>
+
+					<h4>6. Organización sindical y relaciones laborales</h4>
+					<ul>
+					<p>Asesoría en estructura colectiva.</p>
+						<li>Constitución de sindicatos.</li>
+						<li>Orientación en relaciones laborales colectivas.</li>
+						<li>Apoyo documental inicial.</li>
+					</ul>
+
+					<h4>7. Comparendos ante Inspección del Trabajo</h4>
+					<p>Acompañamiento en instancias administrativas</p>
+					<ul>
+						<li>Preparación básica.</li>
+						<li>Revisión de antecedentes.</li>
+						<li>Estrategia inicial.</li>
+					</ul>
+
+					<h4>8. Cartas de despido</h4>
+					<p>Redacción y revisión</p>
+					<ul>
+						<li>Causales legales.</li>
+						<li>Fundamentación básica.</li>
+						<li>Reducción de riesgo de demanda.</li>
+					</ul>
+
+					<h4>9. Representación judicial laboral</h4>
+					<p>Litigación en materias laborales (según complejidad del caso)</p>
+					<ul>
+						<li>Despidos injustificados.</li>
+						<li>Nulidad del despido.</li>
+						<li>Recursos de nulidad.</li>
+						<li>Autodespidos.</li>
+						<li>Tutela laboral.</li>
+						<li>Fuero laboral.</li>
+						<li>Representación de personas naturales y pymes.</li>
+					</ul>
+				</div>
+			</section>
+
+			<!-- 3. ¿POR QUÉ TRABAJAR CONMIGO? -->
+			<section id="about" class="three">
+				<div class="container content-full">
+					<h2>¿POR QUÉ TRABAJAR CONMIGO? <img src="images/icono_porque_trabajar_conmigo.png" alt="¿Por qué trabajar conmigo?" style="width:72px;height:72px;object-fit:contain;vertical-align:middle;margin-left:14px;mix-blend-mode:multiply;"></h2>
+					<p>Soy abogado titulado con distinción máxima, egresado en primer lugar de mi promoción en la UBO y con formación especializada en protección de datos personales y derecho del trabajo en la PUC.</p>
+					<p>Trabajo con personas y pymes que hoy enfrentan obligaciones legales concretas en materia laboral y de datos personales, donde el incumplimiento ya no es una opción: existen fiscalización, sanciones y responsabilidad directa.</p>
+					<p>Mi enfoque es claro: identificar riesgos reales y resolverlos de forma práctica, sin burocracia innecesaria, entregando asesoría directa, personalizada y orientada a soluciones concretas.</p>
+				</div>
+			</section>
+
+			<!-- 4. INFO LEY PDP -->
+			<section id="pdp" class="two">
+				<div class="container content-full">
+					<h2>PROTECCIÓN DE DATOS PERSONALES <img src="images/icono_protecion_datos_personales.png" alt="Protección de Datos Personales" style="width:72px;height:72px;object-fit:contain;vertical-align:middle;margin-left:14px;mix-blend-mode:multiply;"></h2>
+
+					<h3>🗂️ ¿QUÉ SON LOS DATOS PERSONALES?</h3>
+					<p style="text-align:justify;">Es cualquier información que permite identificar a una persona, directa o indirectamente.</p>
+					<p><strong>Ejemplos:</strong></p>
+					<ul>
+						<li>Nombre y apellido</li>
+						<li>RUT</li>
+						<li>Correo electrónico</li>
+						<li>Teléfono</li>
+						<li>Dirección</li>
+						<li>Datos de comportamiento (uso de servicios, historial, etc.)</li>
+					</ul>
+
+					<h3>🔒 ¿QUÉ SON LOS DATOS PERSONALES SENSIBLES?</h3>
+					<p style="text-align:justify;">Son datos que requieren mayor protección porque afectan la esfera más privada de una persona.</p>
+					<p><strong>Ejemplos:</strong></p>
+					<ul>
+						<li>Salud.</li>
+						<li>Vida sexual.</li>
+						<li>Creencias religiosas o políticas.</li>
+						<li>Origen racial o étnico.</li>
+					</ul>
+					<p style="text-align:justify;">Su tratamiento está más restringido.</p>
+
+					<h3>⚙️ ¿QUÉ ES EL TRATAMIENTO DE DATOS PERSONALES?</h3>
+					<p style="text-align:justify;">Es cualquier operación que se realiza con datos personales.</p>
+					<p><strong>Incluye:</strong></p>
+					<ul>
+						<li>Recolección.</li>
+						<li>Almacenamiento.</li>
+						<li>Uso.</li>
+						<li>Análisis.</li>
+						<li>Comunicación o transferencia.</li>
+					</ul>
+					<p style="text-align:justify;">Si manejas datos de clientes, <strong>ya estás tratando datos personales</strong>. Las personas tratamos datos personales, sea que trabajen para una empresa o como persona natural, como Yo.</p>
+
+					<h3>🧑‍💼 ¿QUIÉN ES EL RESPONSABLE DEL TRATAMIENTO?</h3>
+					<p style="text-align:justify;">Es toda persona natural o jurídica, pública o privada, que decide acerca de los fines y medios del tratamiento de datos personales, sin importar si lo hace directamente por ella <strong>o a través de un tercero</strong>.</p>
+
+					<h3>🏛️ NUEVA INSTITUCIONALIDAD:<br>AGENCIA DE PROTECCIÓN DE DATOS PERSONALES</h3>
+					<p style="text-align:justify;">La nueva ley crea una autoridad especializada:</p>
+					<ul>
+						<li>Supervisa el cumplimiento.</li>
+						<li>Puede fiscalizar empresas.</li>
+						<li>Aplica sanciones.</li>
+					</ul>
+					<p style="text-align:justify;">Esto cambia el escenario: el cumplimiento <strong>pasa a ser exigible</strong> en la práctica.</p>
+
+					<h3>⚖️ BASES DE LICITUD (¿CUÁNDO PUEDES USAR DATOS?)</h3>
+					<p style="text-align:justify;">Para tratar datos personales <strong>necesitas</strong> una base legal.</p>
+					<p>Las principales son:</p>
+					<ul>
+						<li>Consentimiento inequívoco del titular.</li>
+						<li>Datos relativos a obligaciones de carácter económico, bancario o comercial.</li>
+						<li>Contrato y medidas precontractuales.</li>
+						<li>Interés legítimo (en ciertos casos).</li>
+						<li>Formulación, ejercicio o defensa de un derecho antes los tribunales de justicia u órganos públicos.</li>
+					</ul>
+					<p style="text-align:justify;"><strong>No</strong> se pueden usar datos "porque sí". Y los <strong>consentimientos</strong> que tienes antes de la entrada en vigencia de esta modificación a ley 19.628, <strong>ya no te sirven</strong>.</p>
+
+					<h3>🔖 OBLIGACIONES DEL RESPONSABLE DE TRATAMIENTO</h3>
+					<p style="text-align:justify;">Quien trata datos debe:</p>
+					<ul>
+						<li>Informar para qué usa los datos.</li>
+						<li>Usarlos solo para esa finalidad.</li>
+						<li>Protegerlos adecuadamente.</li>
+						<li>No conservarlos más tiempo del necesario.</li>
+						<li>Permitir el ejercicio de derechos de las personas.</li>
+					</ul>
+
+					<h3>⚠️ MULTAS Y SANCIONES</h3>
+					<p style="text-align:justify;">La nueva ley contempla sanciones relevantes:</p>
+					<ul>
+						<li>Multas económicas (pueden ser altas).</li>
+						<li>Medidas correctivas.</li>
+						<li>Posible impacto reputacional.</li>
+					</ul>
+					<p style="text-align:justify;">El riesgo <strong>ya no es</strong> solo teórico.</p>
+
+					<h3>📅 ENTRADA EN VIGENCIA</h3>
+					<p style="text-align:justify;">La nueva normativa entra en vigencia el:</p>
+					<p><strong>📌 1 de diciembre de 2026</strong></p>
+					<p>Esto implica que:</p>
+					<ul>
+						<li>Las empresas deben prepararse <strong>antes</strong>.</li>
+						<li><strong>No</strong> es algo para "ver <strong>después</strong>".</li>
+					</ul>
+
+					<p style="text-align:justify;">💡 Si tu empresa maneja datos de clientes, es importante <strong>revisar si cumple</strong> con la normativa vigente. Una asesoría preventiva puede evitar riesgos y ordenar el uso de la información.</p>
+				</div>
+			</section>
+
+			<!-- 5. DERECHOS ARCOP -->
+			<section id="arcop" class="three">
+				<div class="container content-full">
+					<h2>DERECHOS ARCOP <img src="images/icono_derechos_arcop.png" alt="Derechos ARCOP" style="width:72px;height:72px;object-fit:contain;vertical-align:middle;margin-left:14px;mix-blend-mode:multiply;"></h2>
+					<p>Los datos personales que me facilites serán tratados únicamente con la finalidad de atender tus solicitudes.</p>
+					<p>Podrás ejercer en cualquier momento tus derechos de acceso, rectificación, supresión, oposición y portabilidad, enviando una solicitud al correo electrónico <strong>rodrigo@compliancedata.cl</strong>, indicando claramente el derecho que deseas ejercer e identificándote con tu nombre completo.</p>
+					<p>Con el objeto de resguardar la seguridad de tus datos personales, se podrá solicitar información adicional para verificar tu identidad, la que podrá consistir en:</p>
+					<ul>
+						<li>Confirmación de datos previamente proporcionados.</li>
+						<li>Validación a través del mismo correo electrónico.</li>
+						<li>En caso de duda razonable o cuando la naturaleza de la solicitud lo requiera, copia de la cédula de identidad.</li>
+					</ul>
+					<p>Solo se solicitará la información estrictamente necesaria para confirmar la identidad del solicitante.</p>
+				</div>
+			</section>
+
+			<!-- 6. POLÍTICA DE PRIVACIDAD -->
+			<section id="politica" class="two">
+				<div class="container content-full legal-text">
+					<h2>POLÍTICA DE PRIVACIDAD <img src="images/icono_politica_privacidad.png" alt="Política de Privacidad" style="width:72px;height:72px;object-fit:contain;vertical-align:middle;margin-left:14px;mix-blend-mode:multiply;"></h2>
+					<p style="text-align:center;">www.compliancedata.cl<br>Última actualización: 15 de mayo de 2026</p>
+					<p style="text-align:justify;">La presente política de privacidad, en su primera versión, es publicada y puesta en vigor el 15 de mayo del año 2026.</p>
+
+					<h3>1. El Responsable del tratamiento.</h3>
+					<p style="text-align:justify;">El responsable del tratamiento de los datos personales recopilados a través de este sitio web y en el contexto de la prestación de servicios legales y jurídicos, es don:</p>
+					<p style="text-align:justify;"><strong>Nombre:</strong> Rodrigo Alejandro Muñoz Cáceres. (En adelante, "el Responsable").<br>
+					<strong>N° de Cédula nacional de identidad:</strong> 12.019.684-7.<br>
+					<strong>Profesión:</strong> Abogado, persona natural.<br>
+					<strong>Domicilio:</strong> Santo Domingo N°736, Departamento N°242, comuna de Santiago, región Metropolitana, Chile.<br>
+					<strong>Contacto:</strong> rodrigo@compliancedata.cl</p>
+					<p style="text-align:justify;">El correo electrónico rodrigo@compliancedata.cl será el medio a través del cual se notifican las solicitudes que realicen los titulares de datos personales ante el Responsable.</p>
+
+					<h3>2. Ámbito de aplicación.</h3>
+					<p style="text-align:justify;">Esta política aplica al tratamiento de datos personales de clientes, potenciales clientes, colaboradores y proveedores que interactúan con el Responsable a través de:</p>
+					<ul>
+						<li>El sitio web www.compliancedata.cl.</li>
+						<li>Comunicaciones por correo electrónico a rodrigo@compliancedata.cl.</li>
+						<li>Reuniones presenciales o virtuales.</li>
+						<li>Documentos entregados voluntariamente por el titular.</li>
+						<li>Peritajes requeridos en virtud de los servicios contratados.</li>
+						<li>Gestiones administrativas, legales o judiciales.</li>
+						<li>Comunicaciones vía aplicación Whatsapp, Instagram y LinkedIn.</li>
+						<li>Remisión de correos electrónicos o similares.</li>
+						<li>Fuentes de acceso público (salvo para dar cumplimiento a una gestión administrativa o legal o judicial).</li>
+					</ul>
+
+					<h3>3. Datos personales tratados.</h3>
+					<p style="text-align:justify;">Este sitio web no recopila datos personales mediante formularios automatizados. No obstante, el acceso al sitio puede implicar el tratamiento técnico automático de ciertos datos, como la dirección IP u otros identificadores en línea, por parte de los servicios de infraestructura utilizados.</p>
+					<p style="text-align:justify;">El Responsable trata los datos personales que el titular proporcione directamente mediante:</p>
+					<ul>
+						<li>Consultas legales o jurídicas enviadas por correo electrónico.</li>
+						<li>Solicitudes de ejercicio de derechos ARCOP.</li>
+						<li>Comunicaciones en el contexto de una relación profesional vía correo electrónico, presencialmente y vía aplicación Whatsapp, Instagram y/o LinkedIn.</li>
+						<li>Consultas realizadas presencialmente, por llamada telefónica y por videollamada.</li>
+					</ul>
+					<p style="text-align:justify;">Si el titular realiza contacto en forma presencial, vía correo electrónico, llamada telefónica o videollamada estos datos personales pueden incluir: nombre completo, correo electrónico, una fotografía alojada en perfil del correo electrónico, número de teléfono fijo y otro dato personal que se entregue voluntariamente, por ejemplo, el número de la cédula nacional de identidad de Chile y la información contenida en la consulta o solicitud.</p>
+					<p style="text-align:justify;">Asimismo, si el titular realiza contacto mediante Whatsapp, pueden incluir: el número de celular, fotografía y el estado en esta aplicación.</p>
+					<p style="text-align:justify;">Por otro lado, si el titular realiza contacto mediante Instagram o LinkedIn, el Responsable podrá acceder a información básica asociada al perfil utilizado para la comunicación, tales como nombre, fotografía de perfil, identificador de usuario y contenido del mensaje enviado.</p>
+					<p style="text-align:justify;"><strong>Respecto a los datos personales sensibles:</strong> En el contexto de comunicación inicial, consultas legales y judiciales, el titular del dato personal podría proporcionar datos personales de carácter sensible. Dichos datos serán tratados exclusivamente para la atención de la consulta o eventual prestación del servicio, bajo estricta confidencialidad profesional.</p>
+
+					<h3>4. Finalidades del tratamiento de datos personales.</h3>
+					<p style="text-align:justify;">Los datos personales serán tratados exclusivamente para:</p>
+					<ul>
+						<li>Gestión inicial de consultas.</li>
+						<li>Responder consultas legales y/o jurídicas.</li>
+						<li>Evaluar y eventualmente establecer una relación profesional.</li>
+						<li>Gestionar la prestación de servicios jurídicos contratados.</li>
+						<li>Gestionar solicitudes de ejercicio de derechos ARCOP del titular.</li>
+						<li>Cumplir obligaciones legales aplicables.</li>
+					</ul>
+					<p style="text-align:justify;">No se realizará tratamiento con fines de marketing, seguimiento ni elaboración de perfiles. Además, el Responsable no realiza tratamientos de datos que impliquen la toma de decisiones individuales basadas únicamente en procesos automatizados, incluida la elaboración de perfiles.</p>
+
+					<h3>5. Fuentes de los datos personales y Bases de licitud.</h3>
+					<p style="text-align:justify;">La totalidad de los datos personales tratados son proporcionados directamente por el cliente o potencial cliente o por sus representantes legales, durante las distintas etapas de su relación comercial con el Responsable.</p>
+					<p style="text-align:justify;">El Responsable no obtiene datos personales de acceso público salvo para dar cumplimiento a una gestión administrativa o legal o judicial.</p>
+					<p style="text-align:justify;">Así las cosas, la base de licitud para este tratamiento de datos personales se basa en:</p>
+					<ul>
+						<li><strong>Consentimiento del titular:</strong> al enviar voluntariamente sus datos personales por correo electrónico o al iniciar contacto con el Responsable por las formas ya señaladas.</li>
+						<li><strong>Medidas precontractuales:</strong> cuando el tratamiento de datos personales es necesario para evaluar o preparar la eventual prestación de servicios.</li>
+						<li><strong>Ejecución de contrato:</strong> cuando existe una relación profesional vigente entre el titular del dato personal y el Responsable.</li>
+						<li><strong>Cumplimiento de obligaciones legales aplicables.</strong></li>
+					</ul>
+
+					<h3>6. Comunicación de datos personales a terceros.</h3>
+					<p style="text-align:justify;">No se cederán datos personales a terceros salvo obligación legal y en los siguientes casos:</p>
+					<ul>
+						<li>Proveedores tecnológicos necesarios para la operación del sitio o las comunicaciones, en su calidad de encargados del tratamiento.</li>
+						<li>Cumplimiento de obligaciones legales o requerimientos de autoridades competentes.</li>
+						<li>Autorización expresa del titular.</li>
+					</ul>
+
+					<h3>7. Infraestructura y Encargados.</h3>
+					<p style="text-align:justify;">Determinados servicios tecnológicos utilizados para el funcionamiento del sitio y las comunicaciones implican la participación de proveedores externos que actúan como encargados del tratamiento. Dichos encargados tratarán los datos únicamente en el marco de los servicios prestados y conforme a sus respectivas obligaciones contractuales y políticas de protección de datos.</p>
+					<p style="text-align:justify;">Esta referencia se limita exclusivamente a proveedores tecnológicos vinculados al funcionamiento del sitio web y las comunicaciones, y no comprende a clientes, potenciales clientes ni personas asesoradas por el Responsable.</p>
+					<p style="text-align:justify;">El Responsable utiliza los siguientes servicios:</p>
+					<ul>
+						<li><strong>GitHub Pages (Microsoft Corporation):</strong> Aloja código HTML estático del sitio web. Implica tratamiento limitado de datos técnicos de navegación asociados al funcionamiento y seguridad del servicio, incluyendo direcciones IP y registros técnicos básicos.</li>
+						<li><strong>Cloudflare Inc.:</strong> Mejora seguridad, rendimiento y distribución de contenido (CDN). Procesa datos técnicos asociados a la navegación, tales como dirección IP y registros de acceso, mediante infraestructura distribuida globalmente.</li>
+						<li><strong>Google Workspace (Google LLC):</strong> Utilizado para correo electrónico y almacenamiento de información asociada a la prestación de servicios profesionales. El tratamiento y almacenamiento de datos se realiza mediante infraestructura tecnológica distribuida globalmente, incluyendo procesamiento fuera de Chile, conforme a las políticas y mecanismos de protección de datos del proveedor.</li>
+						<li><strong>WhatsApp (Meta Platforms, Inc.):</strong> Utilizado exclusivamente, mediante cuenta personal (persona natural), para comunicaciones con clientes y potenciales clientes una vez que estos han obtenido el número de teléfono de forma privada. En este caso, Meta trata datos como números de teléfono, metadatos de las comunicaciones (fecha, hora, estado de entrega) y datos técnicos del dispositivo. El contenido de los mensajes está protegido con cifrado de extremo a extremo (E2E).</li>
+						<li><strong>Instagram (Meta Platforms, Inc.):</strong> Utilizado únicamente como canal informativo, publicitario y de contacto inicial. Meta trata datos de perfil y contenido de mensajes enviados por los usuarios.</li>
+						<li><strong>LinkedIn (LinkedIn Corporation / Microsoft):</strong> Utilizado únicamente como canal profesional, publicitario e informativo para contacto inicial. Trata datos de perfil profesional y contenido de mensajes.</li>
+					</ul>
+
+					<h3>8. Marco jurídico de las transferencias internacionales.</h3>
+					<p style="text-align:justify;">Algunos proveedores tecnológicos utilizados para el funcionamiento del sitio web y las comunicaciones implican tratamiento o almacenamiento de datos fuera de Chile. Entre dichos proveedores se encuentran servicios de correo electrónico, almacenamiento en la nube, seguridad y comunicaciones electrónicas.</p>
+					<p style="text-align:justify;">Dichas transferencias se realizan bajo el siguiente esquema de garantías:</p>
+					<ul>
+						<li><strong>GitHub Pages (Microsoft Corporation) y Cloudflare Inc.:</strong> Tratamiento limitado a datos técnicos de navegación y alojamiento estático. Ambos cuentan con Data Processing Addendums (DPA) que incorporan SCC.</li>
+						<li><strong>Google Workspace (Google LLC):</strong> Amparado por la Cloud Data Processing Addendum (CDPA) de Google, que incorpora SCC aprobadas por la Comisión Europea.</li>
+						<li><strong>Instagram, WhatsApp</strong> (Meta Platforms, Inc.) y <strong>LinkedIn</strong> (Microsoft Corporation): las transferencias internacionales de datos asociadas a dichas plataformas se encuentran sujetas a los mecanismos contractuales y políticas de protección de datos informadas por sus respectivos proveedores, incluyendo cláusulas contractuales tipo (SCC) aprobadas por la Comisión Europea.</li>
+					</ul>
+					<p style="text-align:justify;">Estas plataformas usan cookies y tecnologías similares principalmente para:</p>
+					<ul>
+						<li>Funcionamiento técnico del sitio web (seguridad, CDN, routing).</li>
+						<li>Procesamiento de datos técnicos de navegación, tales como dirección IP, registro de acceso y datos asociados a la sesión.</li>
+					</ul>
+
+					<h3>9. Almacenamiento de los datos personales.</h3>
+					<p style="text-align:justify;">Los documentos generados en el contexto de una relación profesional (contratos, informes, dictámenes, correos electrónicos y demás antecedentes digitales) serán almacenados en:</p>
+					<ul>
+						<li>Google Drive (incluido en Google Workspace), amparado por la Cloud Data Processing Addendum (CDPA) de Google, que incorpora Cláusulas Contractuales Tipo (SCC).</li>
+						<li>Dispositivos locales del Responsable, los cuales no implican transferencia internacional de datos.</li>
+						<li>El almacenamiento se realiza respetando los principios de confidencialidad, integridad y disponibilidad de la información.</li>
+					</ul>
+
+					<h3>10. Medidas de seguridad.</h3>
+					<p style="text-align:justify;">El Responsable tratará los datos personales con la debida confidencialidad y adoptará medidas técnicas y organizativas razonables destinadas a resguardar su seguridad, considerando la naturaleza de la información tratada y los riesgos asociados a su tratamiento. Entre dichas medidas se incluyen:</p>
+					<ul>
+						<li>Uso de conexiones seguras (HTTPS).</li>
+						<li>Control de acceso mediante credenciales seguras.</li>
+						<li>Acceso restringido exclusivamente al Responsable a las plataformas y documentos físicos y digitalizados.</li>
+						<li>Uso de plataformas tecnológicas con estándares adecuados de seguridad.</li>
+						<li>Actualización periódica de sistemas y herramientas utilizadas.</li>
+						<li>Registro de actividades de tratamiento y revisión periódica del cumplimiento.</li>
+						<li>Notificación de brechas a la Agencia de Protección de Datos Personales respecto de brechas y a los titulares cuando corresponda conforme a la normativa aplicable.</li>
+					</ul>
+					<p style="text-align:justify;">Respecto a las cookies y tecnologías similares, se utilizan únicamente aquellas necesarias para el funcionamiento básico, seguridad y rendimiento del sitio. No son cookies de rastreo ni publicitarias.</p>
+
+					<h3>11. Período de conservación de los datos personales.</h3>
+					<p style="text-align:justify;">Los datos personales serán conservados conforme al principio de proporcionalidad y limitación del plazo:</p>
+					<ul>
+						<li><strong>Consulta sin negocio cerrado:</strong> hasta 1 año desde el último contacto con el titular.</li>
+						<li><strong>Relación profesional vigente:</strong> durante toda su vigencia.</li>
+						<li><strong>Tras el término de la relación profesional:</strong> hasta 5 años desde su término, plazo fundado en el período de prescripción ordinaria de las acciones personales establecido en el artículo 2515 del Código Civil de Chile, a efectos de la defensa de posibles reclamaciones. Excepcionalmente, este plazo se podrá extender hasta la finalización de reclamaciones pendientes.</li>
+						<li><strong>Obligaciones legales específicas:</strong> el plazo podrá extenderse cuando así lo exija normativa tributaria, laboral u otra aplicable.</li>
+					</ul>
+
+					<h3>12. Derechos del titular de datos personales.</h3>
+					<p style="text-align:justify;">De conformidad con la Ley 19.628 modificada por la ley 21.719, el titular tiene derecho a:</p>
+					<ul>
+						<li><strong>Acceso:</strong> conocer qué datos personales trata el Responsable.</li>
+						<li><strong>Rectificación:</strong> solicitar la corrección de datos inexactos o incompletos.</li>
+						<li><strong>Cancelación/Supresión:</strong> solicitar la eliminación de sus datos cuando ya no sean necesarios para la finalidad que justificó su tratamiento.</li>
+						<li><strong>Oposición:</strong> oponerse al tratamiento en los casos previstos por la ley.</li>
+						<li><strong>Portabilidad:</strong> recibir los datos que proporcionó en un formato estructurado, genérico y de uso común, para trasladarlos a otro responsable o para uso propio. Este derecho aplica a los datos que el titular envió al Responsable (correos, información de contacto y otros), pero no a los documentos elaborados por el Responsable en ejercicio de su labor profesional.</li>
+					</ul>
+					<p style="text-align:justify;">Para ejercer cualquiera de estos derechos, el titular debe escribir un correo electrónico a <strong>rodrigo@compliancedata.cl</strong>. El plazo de respuesta es de 30 días hábiles desde la recepción de la solicitud. La solicitud debe incluir el nombre completo del titular, el correo electrónico con el que se comunicó con el Responsable y la descripción clara del derecho que desea ejercer. Sólo en caso de duda fundada, se podrá solicitar documentación adicional para comprobar la identidad del solicitante. No se requerirán datos personales sensibles para estos efectos.</p>
+					<p style="text-align:justify;">En los casos en que el tratamiento de sus datos personales se base en el consentimiento, el titular podrá revocar la autorización de aquel tratamiento en cualquier momento sin que ello afecte a la licitud del tratamiento basado en el consentimiento previo a su retirada.</p>
+					<p style="text-align:justify;">Asimismo, si el titular considera que hay un problema o no está conforme con el tratamiento que el Responsable hace de sus datos personales, puede hacer uso de sus derechos ARCOP ante el Responsable y de ser rechazada parcial o totalmente o no ser atendida dentro de treinta días hábiles desde realizada la solicitud, puede realizar un reclamo ante la Agencia de Protección de Datos Personales o puede realizar una acción judicial ante los Tribunales ordinarios de justicia, conforme al ordenamiento jurídico chileno.</p>
+
+					<h3>13. Modificaciones a esta política de privacidad.</h3>
+					<p style="text-align:justify;">Esta política puede ser actualizada para adaptarse a cambios normativos o en los servicios ofrecidos, incluyendo la entrada en vigencia de la Ley N° 21.719 el 1 de diciembre de 2026.</p>
+					<p style="text-align:justify;">El Responsable se reserva el derecho a modificar la presente Política de Privacidad y Protección de Datos. La versión vigente siempre estará disponible en www.compliancedata.cl. Se recomienda revisarla periódicamente.</p>
+
+					<h3>14. Contacto.</h3>
+					<p style="text-align:justify;">Para cualquier consulta relativa a esta política o al tratamiento de sus datos personales debe realizarla, exclusivamente, al correo electrónico rodrigo@compliancedata.cl.</p>
+					<p style="text-align:justify;">© 2026 Rodrigo Muñoz Cáceres – Compliance &amp; Data. Todos los derechos reservados. El contenido de este sitio web y de esta Política de Privacidad, incluyendo textos, documentos y material informativo, se encuentra protegido por la normativa sobre propiedad intelectual. Queda prohibida su reproducción total o parcial sin autorización previa del Responsable.</p>
+				</div>
+			</section>
+
+			<!-- 7. TÉRMINOS Y CONDICIONES -->
+			<section id="terminos" class="three">
+				<div class="container content-full legal-text">
+					<h2>TÉRMINOS Y CONDICIONES <img src="images/icono_terminos_y_condiciones.png" alt="Términos y Condiciones" style="width:72px;height:72px;object-fit:contain;vertical-align:middle;margin-left:14px;mix-blend-mode:multiply;"></h2>
+					<p style="text-align:center;">www.compliancedata.cl<br>Última actualización: 15 de mayo de 2026</p>
+
+					<h3>1. IDENTIFICACIÓN DEL TITULAR DEL SITIO WEB.</h3>
+					<p style="text-align:justify;">El presente sitio web, disponible en www.compliancedata.cl, es operado por Rodrigo Alejandro Muñoz Cáceres, abogado independiente, domiciliado en Santiago de Chile, correo electrónico de contacto: rodrigo@compliancedata.cl. El acceso y uso del sitio web implica la aceptación plena y sin reservas de los presentes Términos y Condiciones.</p>
+
+					<h3>2. OBJETO DEL SITIO WEB.</h3>
+					<p style="text-align:justify;">El sitio web tiene por finalidad proporcionar información general sobre:</p>
+					<ul>
+						<li>Servicios jurídicos relacionados con protección de datos personales, compliance laboral y asesoría regulatoria.</li>
+						<li>Contenido informativo sobre normativa vigente.</li>
+						<li>Formas de contacto profesional.</li>
+						<li>La información publicada tiene carácter exclusivamente general e informativo y no constituye asesoría legal personalizada ni reemplaza la consulta profesional específica para cada caso concreto.</li>
+					</ul>
+
+					<h3>3. CONDICIONES DE ACCESO Y USO.</h3>
+					<p style="text-align:justify;">El acceso al sitio web es gratuito. El uso de la web atribuye la condición de usuario, con lo que acepta los términos y condiciones a continuación indicados.</p>
+					<p style="text-align:justify;">El usuario se obliga a utilizar el sitio web de conformidad con la legislación chilena vigente, la buena fe, el orden público y los presentes Términos y Condiciones.</p>
+					<p style="text-align:justify;">El contenido del sitio web es de carácter general e informativo. Sin perjuicio de ello, los servicios profesionales y canales de contacto se encuentran dirigidos exclusivamente a personas mayores de 18 años.</p>
+					<p style="text-align:justify;">El usuario se abstendrá de:</p>
+					<ul>
+						<li>Utilizar el sitio con fines ilícitos o fraudulentos.</li>
+						<li>Intentar vulnerar la seguridad o funcionamiento del sitio web.</li>
+						<li>Introducir malware, código malicioso o realizar actividades que puedan afectar la integridad, disponibilidad o seguridad del sitio.</li>
+						<li>Utilizar los contenidos del sitio para fines ilegales o contrarios a la normativa aplicable.</li>
+						<li>Suplantar identidad o proporcionar información falsa mediante los canales de contacto.</li>
+					</ul>
+					<p style="text-align:justify;">El Responsable podrá restringir o bloquear el acceso al sitio en caso de detectar usos indebidos o actividades que comprometan su seguridad o funcionamiento.</p>
+
+					<h3>4. AUSENCIA DE RELACIÓN PROFESIONAL AUTOMÁTICA.</h3>
+					<p style="text-align:justify;">El envío de comunicaciones mediante correo electrónico u otro medio disponible en el sitio web no genera por sí solo, relación abogado-cliente, obligación de representación, patrocinio, mandato judicial ni prestación automática de servicios profesionales.</p>
+					<p style="text-align:justify;">Toda prestación de servicios legales requerirá aceptación expresa y acuerdo previo entre las partes.</p>
+					<p style="text-align:justify;">El Responsable se reserva el derecho de declinar la prestación de servicios sin expresión de causa.</p>
+
+					<h3>5. PROPIEDAD INTELECTUAL.</h3>
+					<p style="text-align:justify;">Todos los contenidos del sitio web, incluyendo textos, documentos, diseños, logotipos, elementos gráficos, estructura, compilaciones y material informativo, se encuentran protegidos por la normativa sobre propiedad intelectual y son de propiedad de Rodrigo Alejandro Muñoz Cáceres o de sus respectivos titulares.</p>
+					<p style="text-align:justify;">Queda prohibida la reproducción, distribución, modificación, comunicación pública o utilización total o parcial de los contenidos del sitio sin autorización previa, expresa y por escrito del Responsable, salvo aquellos usos permitidos por la legislación aplicable.</p>
+
+					<h3>6. CONTENIDOS Y MATERIAL INFORMATIVO.</h3>
+					<p style="text-align:justify;">El contenido publicado en el sitio web tiene fines exclusivamente informativos y educativos. Si bien se procura mantener información actualizada y razonablemente precisa, el Responsable no garantiza la exactitud, integridad, vigencia o ausencia de errores en los contenidos publicados.</p>
+					<p style="text-align:justify;">La información publicada sobre normativa vigente no sustituye el análisis particular de cada caso, especialmente considerando que la ley 21.719 está en proceso de implementación.</p>
+					<p style="text-align:justify;">La normativa, criterios regulatorios y prácticas jurídicas pueden modificarse con el tiempo, por lo que el usuario debe verificar siempre la información aplicable a su situación particular.</p>
+
+					<h3>7. DISPONIBILIDAD DEL SITIO.</h3>
+					<p style="text-align:justify;">El Responsable procurará mantener el funcionamiento continuo del sitio web. Sin perjuicio de ello, no garantiza disponibilidad permanente ni ausencia absoluta de interrupciones, especialmente aquellas derivadas de mantenimiento, actualizaciones, fallas técnicas o servicios prestados por terceros.</p>
+
+					<h3>8. ENLACES EXTERNOS.</h3>
+					<p style="text-align:justify;">El sitio web incorpora enlaces externos correspondientes exclusivamente a perfiles oficiales de Compliance &amp; Data en Instagram y del Responsable en LinkedIn. Estos enlaces redirigen a plataformas administradas por terceros, sujetas a sus propios términos, políticas y mecanismos de tratamiento de datos.</p>
+					<p style="text-align:justify;">Asimismo, dichas plataformas se utilizan con fines informativos, publicitarios y de contacto inicial. No constituyen canales formales de asesoría legal o jurídica. Toda consulta profesional debe dirigirse exclusivamente al correo electrónico rodrigo@compliancedata.cl.</p>
+
+					<h3>9. SERVICIOS TECNOLÓGICOS DE TERCEROS, COOKIES Y TECNOLOGÍAS SIMILARES.</h3>
+					<p style="text-align:justify;">El sitio web utiliza servicios tecnológicos proporcionados por terceros para funciones de alojamiento, seguridad, distribución de contenido, comunicaciones y almacenamiento de información.</p>
+					<p style="text-align:justify;">El funcionamiento de dichos servicios se encuentra sujeto a sus propias políticas, términos y condiciones, respecto de los cuales el Responsable no ejerce control.</p>
+					<p style="text-align:justify;">Por otro lado, el sitio web utiliza cookies técnicas y de seguridad necesarias para su funcionamiento, rendimiento y protección frente a accesos indebidos. El usuario puede configurar su navegador para bloquear o eliminar cookies conforme a las opciones disponibles en el mismo.</p>
+					<p style="text-align:justify;">Asimismo, determinados servicios tecnológicos integrados en el sitio tratan información técnica de navegación, tales como dirección IP, registros de acceso y datos asociados a la sesión.</p>
+					<p style="text-align:justify;">El detalle de los proveedores tecnológicos utilizados y el marco jurídico de las transferencias internacionales de datos personales se encuentra en la Política de Privacidad.</p>
+
+					<h3>10. PROTECCIÓN DE DATOS PERSONALES.</h3>
+					<p style="text-align:justify;">El tratamiento de datos personales realizado a través del sitio web se regula por la Política de Privacidad disponible en el mismo sitio. Dicha Política forma parte integrante de los presentes Términos y Condiciones.</p>
+
+					<h3>11. LIMITACIÓN DE RESPONSABILIDAD.</h3>
+					<p style="text-align:justify;">El Responsable no será responsable por:</p>
+					<ul>
+						<li>Daños derivados del uso o imposibilidad de uso del sitio web.</li>
+						<li>Interrupciones temporales del servicio.</li>
+						<li>Errores técnicos, fallas de conectividad o problemas asociados a terceros proveedores tecnológicos.</li>
+						<li>Decisiones adoptadas por usuarios exclusivamente sobre la base de información general publicada en el sitio.</li>
+						<li>Ataques informáticos, malware u otros eventos originados por terceros, sin perjuicio de las medidas razonables de seguridad implementadas.</li>
+					</ul>
+					<p style="text-align:justify;">El uso del sitio web se realiza bajo responsabilidad exclusiva del usuario.</p>
+
+					<h3>12. HONORARIOS Y SERVICIOS PROFESIONALES.</h3>
+					<p style="text-align:justify;">Los servicios profesionales eventualmente ofrecidos por el Responsable estarán sujetos a evaluación previa, cotización y acuerdo expreso entre las partes. La información publicada en el sitio web no constituye oferta vinculante de servicios legales ni implica obligación automática de contratación.</p>
+
+					<h3>13. MODIFICACIONES.</h3>
+					<p style="text-align:justify;">El Responsable podrá modificar en cualquier momento los presentes Términos y Condiciones para adecuarlos a cambios legales, regulatorios, técnicos o de funcionamiento del sitio web.</p>
+					<p style="text-align:justify;">Las modificaciones entrarán en vigencia desde su publicación en el sitio.</p>
+
+					<h3>14. LEGISLACIÓN APLICABLE Y JURISDICCIÓN.</h3>
+					<p style="text-align:justify;">Los presentes Términos y Condiciones se regirán por la legislación de la República de Chile. Toda controversia derivada del acceso o uso del sitio web será sometida a los tribunales ordinarios de justicia competentes de Chile.</p>
+
+					<h3>15. CONTACTO.</h3>
+					<p style="text-align:justify;">Para consultas relacionadas con estos Términos y Condiciones, el usuario deberá comunicarse al correo electrónico: rodrigo@compliancedata.cl</p>
+					<p style="text-align:justify;">© 2026 Rodrigo Muñoz Cáceres – Compliance &amp; Data. Todos los derechos reservados.</p>
+				</div>
+			</section>
+
+			<!-- 8. CONTACTO -->
+			<section id="contact" class="four">
+				<div class="container">
+					<header>
+						<h2>Contacto <img src="images/icono_contacto.png" alt="Contacto" style="width:72px;height:72px;object-fit:contain;vertical-align:middle;margin-left:14px;mix-blend-mode:multiply;"></h2>
+					</header>
+					<p>Para consultas sobre asesoría profesional o ejercicio de derechos ARCOP:</p>
+					<a href="mailto:rodrigo@compliancedata.cl" class="email-link">rodrigo@compliancedata.cl</a>
+				</div>
+			</section>
+
+		</div><!-- fin #main -->
+
+		<!-- Scripts Prologue -->
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/jquery.scrolly.min.js"></script>
+		<script src="assets/js/jquery.scrollex.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
